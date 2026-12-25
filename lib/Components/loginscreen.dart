@@ -1,4 +1,5 @@
 
+import 'package:elearning/Components/homescreen.dart';
 import 'package:elearning/Components/registerscreen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -159,7 +160,12 @@ class _loginscreenState extends State<loginscreen> {
                           height: 50,
                           child: ElevatedButton(
                             onPressed: () {
-                              print('Login Clicked');
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const homescreen(),
+                                ),
+                              );
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFFF1F1F1),
