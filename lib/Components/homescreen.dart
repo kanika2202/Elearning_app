@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 
 import 'package:elearning/Components/CourseDetailScreen.dart';
 import 'package:elearning/Components/PaymentScreen.dart';
+import 'package:elearning/Components/WishlistScreen.dart';
+import 'package:elearning/Components/ProfileScreen.dart';
 
 class homescreen extends StatefulWidget {
   const homescreen({super.key});
@@ -102,7 +104,11 @@ class _homescreenState extends State<homescreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FC),
 
-      body: SafeArea(
+      body: selectedIndex == 2
+          ? const WishlistScreen()
+          : selectedIndex == 3
+          ? const ProfileScreen()
+          : SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
 
@@ -338,9 +344,7 @@ class _homescreenState extends State<homescreen> {
               // 6. Popular Courses GridView
               GridView.builder(
                 itemCount: filteredCourses.length,
-
                 shrinkWrap: true,
-
                 physics:
                 const NeverScrollableScrollPhysics(),
 
@@ -357,6 +361,13 @@ class _homescreenState extends State<homescreen> {
 
                   final String imagePath =
                       course['Image']?.toString() ?? '';
+
+                  // Check Wishlist
+                  final bool isSaved =
+                  WishlistScreen.wishlist.any(
+                        (item) =>
+                    item['title'] == course['title'],
+                  );
 
                   return Container(
                     decoration: BoxDecoration(
@@ -415,15 +426,57 @@ class _homescreenState extends State<homescreen> {
                               top: 5,
                               right: 5,
                               child: Container(
-                                decoration: const BoxDecoration(
+                                decoration:
+                                const BoxDecoration(
                                   color: Colors.white,
                                   shape: BoxShape.circle,
                                 ),
 
                                 child: IconButton(
-                                  onPressed: () {},
-                                  icon: const Icon(
-                                    Icons.favorite_border,
+                                  onPressed: () {
+                                    setState(() {
+                                      final index =
+                                      WishlistScreen
+                                          .wishlist
+                                          .indexWhere(
+                                            (item) =>
+                                        item['title'] ==
+                                            course['title'],
+                                      );
+
+                                      if (index != -1) {
+                                        // Remove Wishlist
+                                        WishlistScreen
+                                            .wishlist
+                                            .removeAt(index);
+                                      } else {
+                                        // Add Wishlist
+                                        WishlistScreen
+                                            .wishlist
+                                            .add(course);
+                                      }
+                                    });
+
+                                    ScaffoldMessenger.of(context)
+                                        .showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          isSaved
+                                              ? 'Removed from Wishlist'
+                                              : 'Added to Wishlist',
+                                        ),
+                                        duration:
+                                        const Duration(
+                                          seconds: 1,
+                                        ),
+                                      ),
+                                    );
+                                  },
+
+                                  icon: Icon(
+                                    isSaved
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
                                     color: Colors.red,
                                     size: 18,
                                   ),
@@ -478,7 +531,8 @@ class _homescreenState extends State<homescreen> {
                         // Course Information
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
+                            padding:
+                            const EdgeInsets.symmetric(
                               horizontal: 8,
                             ),
 
@@ -493,7 +547,8 @@ class _homescreenState extends State<homescreen> {
                                   dense: true,
 
                                   title: Text(
-                                    course['title']?.toString() ??
+                                    course['title']
+                                        ?.toString() ??
                                         '',
                                     maxLines: 2,
                                     overflow:
@@ -506,7 +561,8 @@ class _homescreenState extends State<homescreen> {
                                   ),
 
                                   subtitle: Text(
-                                    course['teacher']?.toString() ??
+                                    course['teacher']
+                                        ?.toString() ??
                                         '',
                                     maxLines: 1,
                                     overflow:
@@ -519,7 +575,8 @@ class _homescreenState extends State<homescreen> {
                                 ),
 
                                 Text(
-                                  course['students']?.toString() ??
+                                  course['students']
+                                      ?.toString() ??
                                       '',
                                   style: const TextStyle(
                                     fontSize: 10,
@@ -527,10 +584,9 @@ class _homescreenState extends State<homescreen> {
                                   ),
                                 ),
 
-                                const SizedBox(height: 3),
-
                                 Text(
-                                  course['price']?.toString() ??
+                                  course['price']
+                                      ?.toString() ??
                                       '',
                                   style: const TextStyle(
                                     fontSize: 14,
@@ -560,7 +616,8 @@ class _homescreenState extends State<homescreen> {
                                           );
                                         },
 
-                                        style: OutlinedButton.styleFrom(
+                                        style: OutlinedButton
+                                            .styleFrom(
                                           padding: EdgeInsets.zero,
                                           minimumSize:
                                           const Size(0, 32),
@@ -592,12 +649,14 @@ class _homescreenState extends State<homescreen> {
                                           );
                                         },
 
-                                        style: ElevatedButton.styleFrom(
+                                        style: ElevatedButton
+                                            .styleFrom(
                                           padding: EdgeInsets.zero,
                                           minimumSize:
                                           const Size(0, 32),
                                           backgroundColor:
-                                          const Color(0xFF536DFE),
+                                          const Color(
+                                              0xFF536DFE),
                                           foregroundColor:
                                           Colors.white,
                                         ),
